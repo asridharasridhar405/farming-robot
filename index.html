@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Automated Farming Robot — Overview</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">FarmBot <span class="accent">Insight</span></h1>
+      <nav class="main-nav">
+        <a href="#overview">Overview</a>
+        <a href="#sensors">Soil & Sensors</a>
+        <a href="#pest">Pest Detection</a>
+        <a href="#analysis">AI Analysis</a>
+        <a href="#precision">Precision Actions</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#sim">Live Sim</a>
+      </nav>
+      <button id="menuToggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h2>Automated Farming Robot</h2>
+          <p class="lead">Soil sensing · Pest detection · RTK navigation · LiDAR mapping · Precise actions — all orchestrated by ROS + AI.</p>
+          <a class="btn" href="#overview">See Details</a>
+        </div>
+        <div class="hero-card">
+          <h3>Snapshot</h3>
+          <ul class="snapshot-list">
+            <li><strong>Soil:</strong> Moisture, Temp, pH, EC, NPK, Organic Matter</li>
+            <li><strong>Vision:</strong> RGB + Multispectral, Thermal</li>
+            <li><strong>Navigation:</strong> RTK GPS, LiDAR</li>
+            <li><strong>Actuators:</strong> BLDC motors, precision sprayers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="container section">
+      <h2>Overview — Summary</h2>
+      <p class="muted">Our automated farming robot checks soil health — moisture, pH, nutrients — uses high-resolution cameras and AI to detect pests/disease, navigates with RTK GPS & LiDAR, and executes precision actions via BLDC motors. Built on ROS for modularity and rapid development.</p>
+    </section>
+
+    <section id="sensors" class="container section card-grid">
+      <div class="card">
+        <h3>1. Soil Parameters</h3>
+        <ol>
+          <li><strong>Moisture</strong> — wet/dry level used for irrigation control.</li>
+          <li><strong>Temperature</strong> — impacts germination and growth.</li>
+          <li><strong>pH</strong> — acidity/alkalinity for nutrient uptake.</li>
+          <li><strong>EC</strong> — electrical conductivity for salts/nutrients.</li>
+          <li><strong>N / P / K</strong> — essential macronutrients.</li>
+          <li><strong>Organic Matter</strong> — soil health indicator.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>2. Pest &amp; Disease Detection</h3>
+        <p>High-res cameras + AI detect leaf discoloration, holes, fungal spots. Thermal/IR imaging finds early stress. Matches patterns with a plant-disease database for ID.</p>
+      </div>
+
+      <div class="card">
+        <h3>3. Data Collection &amp; Sensors</h3>
+        <p>Typical sensors: moisture probes, pH & EC sensors, NPK sensors, temp/humidity sensors. Readings are logged with GPS and (optionally) uploaded to cloud storage for analytics.</p>
+      </div>
+
+      <div class="card">
+        <h3>4. How the Robot Analyses Data</h3>
+        <p>AI/ML models analyze sensor streams and camera images. If moisture low or nutrients deficient, system computes required water/fertilizer volumes. For images, models match visual symptoms to disease labels.</p>
+      </div>
+
+      <div class="card">
+        <h3>5. Precision Actions</h3>
+        <ul>
+          <li>Targeted irrigation at root zone</li>
+          <li>Localized fertilizer & pesticide spraying</li>
+          <li>Spot weeding & tilling</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6. RTK GPS</h3>
+        <p>RTK provides ~1–2 cm accuracy (vs ~3–5 m for standard GPS) so the robot can accurately follow row paths without damaging plants.</p>
+      </div>
+
+      <div class="card">
+        <h3>7. LiDAR</h3>
+        <p>LiDAR creates a 3D field map used for obstacle avoidance and route planning.</p>
+      </div>
+
+      <div class="card">
+        <h3>8. Camera & Resolution</h3>
+        <p>RGB + multispectral cameras are common. Resolutions often ≥ 12–20 MP for reliable leaf-level diagnosis.</p>
+      </div>
+
+      <div class="card">
+        <h3>9. ROS Framework</h3>
+        <p>Use ROS for sensor integration, path planning, navigation stacks, and connecting AI modules — reduces development time and improves modularity.</p>
+      </div>
+
+      <div class="card">
+        <h3>10. Why BLDC Motors</h3>
+        <p>Brushless DC motors deliver high efficiency, precise torque/speed control, minimal maintenance, and longer life — ideal for continuous field operation.</p>
+      </div>
+    </section>
+
+    <section id="tech" class="container section">
+      <h2>Tech Stack / Architecture</h2>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Hardware</h4>
+          <p>Soil probes, multispectral & RGB cameras, thermal camera, LiDAR, RTK GNSS, BLDC motors, sprayers, actuators.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Software</h4>
+          <p>ROS (nav & drivers), Python/C++ for controllers, PyTorch/TensorFlow for vision models, cloud DB for telemetry (InfluxDB / PostgreSQL), dashboard frontend.</p>
+        </div>
+        <div class="tech-card">
+          <h4>AI</h4>
+          <p>Image classification (disease detection), anomaly detection on time-series sensors, control policies for irrigation and dosing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sim" class="container section">
+      <h2>Live Sensor Simulator</h2>
+      <div class="sim-grid">
+        <div class="sim-left">
+          <div class="sim-cards">
+            <div class="sim-card">
+              <h5>Soil Moisture</h5>
+              <div id="moistureVal" class="big-val">— %</div>
+            </div>
+            <div class="sim-card">
+              <h5>Temperature</h5>
+              <div id="tempVal" class="big-val">— °C</div>
+            </div>
+            <div class="sim-card">
+              <h5>pH</h5>
+              <div id="phVal" class="big-val">—</div>
+            </div>
+            <div class="sim-card">
+              <h5>EC</h5>
+              <div id="ecVal" class="big-val">— dS/m</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="startSim" class="btn">Start Simulation</button>
+            <button id="stopSim" class="btn alt">Stop</button>
+            <button id="resetSim" class="btn alt2">Reset</button>
+          </div>
+        </div>
+
+        <div class="sim-right">
+          <canvas id="sensorChart" aria-label="Sensor chart" role="img"></canvas>
+        </div>
+      </div>
+      <p class="muted small">This simulator demonstrates how values might stream from sensors. In a deployed system, these values would come from live telemetry via MQTT/ROS topics or an HTTP API.</p>
+    </section>
+
+    <section class="container section cta">
+      <h3>Want this as a deployable app?</h3>
+      <p>Reply with “WordPress” (for CMS site) or “Full stack” (to add a backend API, database, and live logging). I can convert this into a Flask/Node app or provide Docker-ready code.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> FarmBot Insight — Generated site</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
